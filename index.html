@@ -31,6 +31,7 @@ input{width:100%;padding:13px 14px;border:1px solid #bdcbd8;border-radius:9px;fo
 input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #245b8818}
 .primary{width:100%;border:0;border-radius:9px;padding:13px 16px;background:var(--blue);color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
 .primary:hover{background:#19486f}
+.primary:disabled{background:#8797a6;cursor:not-allowed}
 .note{font-size:12px;color:var(--muted);margin-top:12px}
 .message{min-height:24px;font-size:14px;margin-top:8px}
 .signatures{padding-left:20px;margin:8px 0 0}
@@ -85,28 +86,38 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
   <form id="signForm">
     <label for="username" data-ru="Ваш Telegram username" data-kk="Сіздің Telegram username">Ваш Telegram username</label>
     <input id="username" name="username" type="text" placeholder="@username" maxlength="33" autocomplete="off" required>
-    <button class="primary" type="submit" data-ru="Подписать" data-kk="Қол қою">Подписать</button>
+    <button class="primary" id="signButton" type="submit" data-ru="Подписать" data-kk="Қол қою">Подписать</button>
     <div class="message" id="message" role="status" aria-live="polite"></div>
   </form>
 
   <hr class="rule">
   <h2 data-ru="Список подписавших" data-kk="Қол қойғандар тізімі">Список подписавших</h2>
   <ol class="signatures" id="signatures"></ol>
-  <p class="note" data-ru="Демонстрационная версия: подписи сохраняются только в этом браузере на этом устройстве. Для общего списка подписей у всех участников нужен сервер или база данных." data-kk="Демо-нұсқа: қолдар тек осы құрылғыдағы браузерде сақталады. Барлық қатысушыға ортақ қолдар тізімі үшін сервер немесе дерекқор қажет.">Демонстрационная версия: подписи сохраняются только в этом браузере на этом устройстве. Для общего списка подписей у всех участников нужен сервер или база данных.</p>
+  <p class="note" data-ru="Демо-версия: подписи и ограничение хранятся только в этом браузере на этом устройстве. Для общего списка нужен сервер или база данных; локальное ограничение можно обойти, очистив данные браузера или сменив устройство." data-kk="Демо-нұсқа: қолдар мен шектеу тек осы құрылғыдағы браузерде сақталады. Ортақ тізім үшін сервер немесе дерекқор қажет; браузер деректерін тазалау немесе құрылғыны ауыстыру арқылы жергілікті шектеуді айналып өтуге болады.">Демо-версия: подписи и ограничение хранятся только в этом браузере на этом устройстве. Для общего списка нужен сервер или база данных; локальное ограничение можно обойти, очистив данные браузера или сменив устройство.</p>
 </section>
 </main>
 <footer data-ru="Учебный и развлекательный проект для ролевой игры. Не является официальным государственным ресурсом." data-kk="Рөлдік ойынға арналған оқу-ойын жобасы. Ресми мемлекеттік ресурс болып табылмайды.">Учебный и развлекательный проект для ролевой игры. Не является официальным государственным ресурсом.</footer>
 
 <script>
 const STORAGE_KEY = "roleplay_petition_001_signatures";
+const DEVICE_SIGNED_KEY = "roleplay_petition_001_device_signed";
 let currentLang = "ru";
 function getSignatures(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}}
+function hasSignedOnThisBrowser(){try{return localStorage.getItem(DEVICE_SIGNED_KEY)==="1"}catch(e){return false}}
+function updateDeviceGuard(){
+  const signed=hasSignedOnThisBrowser();
+  document.getElementById("signButton").disabled=signed;
+  if(signed){
+    document.getElementById("message").textContent=currentLang==="ru"?"С этого браузера уже поставлена подпись.":"Бұл браузерден қол қойылған.";
+  }
+}
 function render(){
   const items=getSignatures();
   document.getElementById("count").textContent=items.length;
   const list=document.getElementById("signatures");
   list.replaceChildren();
   items.forEach(item=>{const li=document.createElement("li");li.textContent=item.username;list.appendChild(li)});
+  updateDeviceGuard();
 }
 function setLanguage(lang){
   currentLang=lang;
@@ -115,10 +126,15 @@ function setLanguage(lang){
   document.querySelectorAll("[data-content]").forEach(el=>{el.hidden=el.dataset.content!==lang});
   document.querySelectorAll("[data-lang]").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===lang));
   document.getElementById("message").textContent="";
+  updateDeviceGuard();
 }
 document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
 document.getElementById("signForm").addEventListener("submit",event=>{
   event.preventDefault();
+  if(hasSignedOnThisBrowser()){
+    updateDeviceGuard();
+    return;
+  }
   const field=document.getElementById("username");
   let username=field.value.trim();
   if(username && !username.startsWith("@")) username="@"+username;
@@ -132,10 +148,17 @@ document.getElementById("signForm").addEventListener("submit",event=>{
     return;
   }
   items.push({username,createdAt:new Date().toISOString()});
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
+    localStorage.setItem(DEVICE_SIGNED_KEY,"1");
+  }catch(error){
+    items.pop();
+    document.getElementById("message").textContent=currentLang==="ru"?"Не удалось сохранить подпись в браузере.":"Қолды браузерде сақтау мүмкін болмады.";
+    return;
+  }
   field.value="";
-  document.getElementById("message").textContent=currentLang==="ru"?"Ваша подпись добавлена.":"Қолыңыз қосылды.";
   render();
+  document.getElementById("message").textContent=currentLang==="ru"?"Ваша подпись добавлена.":"Қолыңыз қосылды.";
 });
 render();
 </script>
