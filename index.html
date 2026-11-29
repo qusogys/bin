@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портал гражданских инициатив</title>
+<style>
+:root{--navy:#142b45;--blue:#245b88;--gold:#d8b45a;--bg:#f3f6f9;--text:#1d2935;--muted:#667788;--line:#dce4eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:24px 18px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:850px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:750;letter-spacing:.03em}
+.sub{color:#d5e0ea;font-size:13px;margin-top:3px}
+.lang{display:flex;gap:6px}
+.lang button{border:1px solid #ffffff66;background:transparent;color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer}
+.lang button.active{background:#fff;color:var(--navy)}
+main{max-width:850px;margin:28px auto;padding:0 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:0 8px 28px #142b450d}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.status{background:#e8f5ed;color:#22633a;padding:5px 10px;border-radius:20px;font-weight:650}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.2;color:var(--navy);margin:20px 0 10px}
+h2{font-size:19px;color:var(--navy);margin:22px 0 8px}
+p{margin:8px 0 14px}
+.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
+.counter{display:flex;align-items:center;justify-content:space-between;background:#f5f8fb;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:20px 0}
+.count{font-size:30px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+label{display:block;font-weight:650;margin:14px 0 7px}
+input{width:100%;padding:13px 14px;border:1px solid #bdcbd8;border-radius:9px;font:inherit;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #245b8818}
+.primary{width:100%;border:0;border-radius:9px;padding:13px 16px;background:var(--blue);color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+.primary:hover{background:#19486f}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.message{min-height:24px;font-size:14px;margin-top:8px}
+.signatures{padding-left:20px;margin:8px 0 0}
+.signatures li{padding:5px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+[hidden]{display:none!important}
+@media(max-width:560px){.card{padding:18px}.top{align-items:flex-start}.brand{max-width:210px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <div class="brand" data-ru="ПОРТАЛ ГРАЖДАНСКИХ ИНИЦИАТИВ" data-kk="АЗАМАТТЫҚ БАСТАМАЛАР ПОРТАЛЫ">ПОРТАЛ ГРАЖДАНСКИХ ИНИЦИАТИВ</div>
+      <div class="sub" data-ru="Электронные петиции • Ролевая модель государства" data-kk="Электрондық петициялар • Мемлекеттің рөлдік моделі">Электронные петиции • Ролевая модель государства</div>
+    </div>
+    <div class="lang" aria-label="Выбор языка">
+      <button class="active" type="button" data-lang="ru">РУС</button>
+      <button type="button" data-lang="kk">ҚАЗ</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="card">
+  <div class="meta">
+    <span data-ru="ПЕТИЦИЯ №001" data-kk="№001 ПЕТИЦИЯ">ПЕТИЦИЯ №001</span>
+    <span class="status" data-ru="Сбор подписей" data-kk="Қол жинау жүріп жатыр">Сбор подписей</span>
+  </div>
+
+  <div data-content="ru">
+    <h1>О введении обязательной казахской версии законодательства</h1>
+    <h2>Требование</h2>
+    <p>Требуем внести изменения в законодательство государства, предусматривающие обязательный перевод всех действующих законов, нормативных актов и официальных правовых документов на казахский язык.</p>
+    <p>Все граждане должны иметь возможность ознакомиться с законодательством на казахском и русском языках. Обе языковые версии должны быть официально доступны.</p>
+  </div>
+
+  <div data-content="kk" hidden>
+    <h1>Заңнаманың қазақ тіліндегі нұсқасын міндетті түрде енгізу туралы</h1>
+    <h2>Талап</h2>
+    <p>Мемлекеттің қолданыстағы барлық заңдарын, нормативтік актілерін және ресми құқықтық құжаттарын қазақ тіліне міндетті түрде аударуды көздейтін заңнамалық өзгерістер енгізуді талап етеміз.</p>
+    <p>Әрбір азамат заңнамамен қазақ және орыс тілдерінде танысу мүмкіндігіне ие болуы тиіс. Екі тілдегі нұсқалар да ресми түрде қолжетімді болуы қажет.</p>
+  </div>
+
+  <div class="counter">
+    <strong data-ru="Всего подписей" data-kk="Жиналған қолдар">Всего подписей</strong>
+    <span class="count" id="count">0</span>
+  </div>
+
+  <hr class="rule">
+  <h2 data-ru="Подписать петицию" data-kk="Петицияға қол қою">Подписать петицию</h2>
+  <form id="signForm">
+    <label for="username" data-ru="Ваш Telegram username" data-kk="Сіздің Telegram username">Ваш Telegram username</label>
+    <input id="username" name="username" type="text" placeholder="@username" maxlength="33" autocomplete="off" required>
+    <button class="primary" type="submit" data-ru="Подписать" data-kk="Қол қою">Подписать</button>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+  </form>
+
+  <hr class="rule">
+  <h2 data-ru="Список подписавших" data-kk="Қол қойғандар тізімі">Список подписавших</h2>
+  <ol class="signatures" id="signatures"></ol>
+  <p class="note" data-ru="Демонстрационная версия: подписи сохраняются только в этом браузере на этом устройстве. Для общего списка подписей у всех участников нужен сервер или база данных." data-kk="Демо-нұсқа: қолдар тек осы құрылғыдағы браузерде сақталады. Барлық қатысушыға ортақ қолдар тізімі үшін сервер немесе дерекқор қажет.">Демонстрационная версия: подписи сохраняются только в этом браузере на этом устройстве. Для общего списка подписей у всех участников нужен сервер или база данных.</p>
+</section>
+</main>
+<footer data-ru="Учебный и развлекательный проект для ролевой игры. Не является официальным государственным ресурсом." data-kk="Рөлдік ойынға арналған оқу-ойын жобасы. Ресми мемлекеттік ресурс болып табылмайды.">Учебный и развлекательный проект для ролевой игры. Не является официальным государственным ресурсом.</footer>
+
+<script>
+const STORAGE_KEY = "roleplay_petition_001_signatures";
+let currentLang = "ru";
+function getSignatures(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}}
+function render(){
+  const items=getSignatures();
+  document.getElementById("count").textContent=items.length;
+  const list=document.getElementById("signatures");
+  list.replaceChildren();
+  items.forEach(item=>{const li=document.createElement("li");li.textContent=item.username;list.appendChild(li)});
+}
+function setLanguage(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang=== "kk"?"kk":"ru";
+  document.querySelectorAll("[data-ru]").forEach(el=>{el.textContent=el.dataset[lang]});
+  document.querySelectorAll("[data-content]").forEach(el=>{el.hidden=el.dataset.content!==lang});
+  document.querySelectorAll("[data-lang]").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===lang));
+  document.getElementById("message").textContent="";
+}
+document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
+document.getElementById("signForm").addEventListener("submit",event=>{
+  event.preventEvent();
+  const field=document.getElementById("username");
+  let username=field.value.trim();
+  if(username && !username.startsWith("@")) username="@"+username;
+  if(!/^@[A-Za-z0-9_]{5,32}$/.test(username)){
+    document.getElementById("message").textContent=currentLang=== "ru"?"Введите корректный Telegram username (5–32 символа: латиница, цифры и _).":"Дұрыс Telegram username енгізіңіз (5–32 таңба: латын әріптері, сандар және _).";
+    return;
+  }
+  const items=getSignatures();
+  if(items.some(x=>x.username.toLowerCase()===username.toLowerCase())){
+    document.getElementById("message").textContent=currentLang=== "ru"?"Этот username уже подписал петицию.":"Бұл username петицияға қол қойған.";
+    return;
+  }
+  items.push({username,createdAt:new Date().toISOString()});
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
+  field.value="";
+  document.getElementById("message").textContent=currentLang=== "ru"?"Ваша подпись добавлена.":"Қолыңыз қосылды.";
+  render();
+});
+render();
+</script>
+</body>
+</html>
