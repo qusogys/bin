@@ -110,7 +110,7 @@ function render(){
 }
 function setLanguage(lang){
   currentLang=lang;
-  document.documentElement.lang=lang=== "kk"?"kk":"ru";
+  document.documentElement.lang=lang==="kk"?"kk":"ru";
   document.querySelectorAll("[data-ru]").forEach(el=>{el.textContent=el.dataset[lang]});
   document.querySelectorAll("[data-content]").forEach(el=>{el.hidden=el.dataset.content!==lang});
   document.querySelectorAll("[data-lang]").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===lang));
@@ -118,23 +118,23 @@ function setLanguage(lang){
 }
 document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
 document.getElementById("signForm").addEventListener("submit",event=>{
-  event.preventEvent();
+  event.preventDefault();
   const field=document.getElementById("username");
   let username=field.value.trim();
   if(username && !username.startsWith("@")) username="@"+username;
   if(!/^@[A-Za-z0-9_]{5,32}$/.test(username)){
-    document.getElementById("message").textContent=currentLang=== "ru"?"Введите корректный Telegram username (5–32 символа: латиница, цифры и _).":"Дұрыс Telegram username енгізіңіз (5–32 таңба: латын әріптері, сандар және _).";
+    document.getElementById("message").textContent=currentLang==="ru"?"Введите корректный Telegram username (5–32 символа: латиница, цифры и _).":"Дұрыс Telegram username енгізіңіз (5–32 таңба: латын әріптері, сандар және _).";
     return;
   }
   const items=getSignatures();
   if(items.some(x=>x.username.toLowerCase()===username.toLowerCase())){
-    document.getElementById("message").textContent=currentLang=== "ru"?"Этот username уже подписал петицию.":"Бұл username петицияға қол қойған.";
+    document.getElementById("message").textContent=currentLang==="ru"?"Этот username уже подписал петицию.":"Бұл username петицияға қол қойған.";
     return;
   }
   items.push({username,createdAt:new Date().toISOString()});
   localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
   field.value="";
-  document.getElementById("message").textContent=currentLang=== "ru"?"Ваша подпись добавлена.":"Қолыңыз қосылды.";
+  document.getElementById("message").textContent=currentLang==="ru"?"Ваша подпись добавлена.":"Қолыңыз қосылды.";
   render();
 });
 render();
