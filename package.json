@@ -1,0 +1,39 @@
+{
+  "name": "akosya",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "control": "vite --config control/vite.config.ts",
+    "audio": "node scripts/gen-audio.mjs",
+    "voice": "node scripts/gen-voice.mjs ep01",
+    "check": "node scripts/check.mjs",
+    "new-episode": "node scripts/new-episode.mjs",
+    "render": "remotion render src/index.ts ep01 out/akosya-ep01.mp4 --codec=h264 --crf=16 --concurrency=1",
+    "render:draft": "remotion render src/index.ts ep01 out/akosya-ep01-draft.mp4 --codec=h264 --crf=28 --scale=0.5 --concurrency=1 --props='{\"voice\":false}'",
+    "render:silent": "remotion render src/index.ts ep01 out/akosya-ep01-silent.mp4 --codec=h264 --crf=16 --concurrency=1 --props='{\"voice\":false}'",
+    "build:web": "vite build --config control/vite.config.ts",
+    "preview:web": "vite preview --config control/vite.config.ts --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.3.3",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "4.0.250",
+    "@remotion/media-utils": "4.0.250",
+    "@remotion/player": "4.0.250",
+    "@remotion/three": "4.0.250",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.250",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
